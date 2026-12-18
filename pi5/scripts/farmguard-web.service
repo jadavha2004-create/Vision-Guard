@@ -1,0 +1,16 @@
+[Unit]
+Description=FarmGuard AI — Motion-Triggered Camera, YOLO, Deterrent & Web Dashboard
+After=network-online.target multi-user.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=harsh
+WorkingDirectory=/home/harsh/farmguard-ai/pi5
+ExecStart=/home/harsh/farmguard-ai/pi5/.venv/bin/python /home/harsh/farmguard-ai/pi5/scripts/farmguard_unified.py --port 5000 --no-animal-sleep 30
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

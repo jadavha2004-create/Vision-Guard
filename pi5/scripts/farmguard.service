@@ -1,0 +1,17 @@
+[Unit]
+Description=FarmGuard AI — Smart Farm Animal Detection & Repellent Service
+After=multi-user.target sound.target
+
+[Service]
+Type=simple
+User=harsh
+WorkingDirectory=/home/harsh/farmguard-ai/pi5
+ExecStart=/home/harsh/farmguard-ai/pi5/.venv/bin/python -m farmguard.main
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+# Uncomment if using PulseAudio/PipeWire under user session:
+# Environment=SDL_AUDIODRIVER=alsa
+
+[Install]
+WantedBy=multi-user.target

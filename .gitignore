@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# YOLO model weights (auto-downloaded on first run)
+*.pt
+*.onnx
+*.engine
+
+# Runtime logs & captured snapshots
+logs/events.csv
+logs/captures/*.jpg
+logs/captures/*.png
+camera_test.jpg
+
+# Secrets / local env overrides
+.env
+*.local.yaml
+
+# PlatformIO / Arduino build artifacts
+.pio/
+build/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
