@@ -73,7 +73,7 @@ class AudioConfig:
     sounds_dir: str = "sounds"
     volume: float = 1.0
     loop: bool = True
-    # Optional remote speaker server (e.g. "http://10.31.86.124:5005" running laptop_audio_server.py)
+    # Optional remote speaker server (e.g. "http://10.210.84.124:5005" running laptop_audio_server.py)
     remote_url: str = ""
     class_sounds: Dict[str, str] = field(
         default_factory=lambda: {"default": "generic_alarm.wav"}
@@ -108,7 +108,9 @@ class SystemConfig:
 class AlertsConfig:
     enabled: bool = True
     send_gsm_sms: bool = True
-    public_base_url: str = "http://10.31.86.43:5000"
+    # "auto" detects the Pi's current LAN IP at runtime (survives hotspot subnet changes).
+    # Or set an explicit URL such as "http://10.210.84.43:5000".
+    public_base_url: str = "auto"
     telegram_bot_token: str = ""
     telegram_chat_id: str = ""
     cooldown_seconds: float = 60.0

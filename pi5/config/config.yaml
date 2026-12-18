@@ -102,7 +102,9 @@ alerts:
   # Sends ALERT:<ANIMAL>:<CONF>:<URL> to ESP32 so the GSM module sends SMS alert.
   send_gsm_sms: true
   # Base URL shown in GSM SMS for viewing the latest captured animal photo on Wi-Fi.
-  public_base_url: "http://10.31.86.43:5000"
+  # "auto" automatically detects the Pi's current IP even if your phone hotspot changes subnets.
+  # Or pin explicitly, e.g. "http://10.210.84.43:5000".
+  public_base_url: "auto"
   # Optional Telegram Bot credentials to send the actual annotated JPEG image to your phone.
   # You can also set env vars FARMGUARD_TELEGRAM_TOKEN and FARMGUARD_TELEGRAM_CHAT_ID.
   telegram_bot_token: ""

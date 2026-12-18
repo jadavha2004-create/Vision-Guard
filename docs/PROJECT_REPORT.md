@@ -100,7 +100,7 @@ sequenceDiagram
     YOLO-->>PI: [cow: 94%]
     par Deterrence & Alerts
         PI->>SPK: Play cow_deterrent.wav (loop)
-        PI->>ESP: "ALERT:COW:94:http://10.31.86.43:5000/latest_alert.jpg\n"
+        PI->>ESP: "ALERT:COW:94:http://10.210.84.43:5000/latest_alert.jpg\n"
         ESP->>GSM: AT+CMGS SMS with animal & photo link
         PI->>PI: Save latest_alert.jpg + events.csv (+ Telegram JPEG)
     end
@@ -164,7 +164,7 @@ Sagem 12V Adapter (GND -) ──────────────────
 #### Raspberry Pi 5 Peripherals
 - **ESP32-WROOM-32:** Connected via USB **data** cable → `/dev/ttyUSB0` (`CP210x`, `115200` baud).
 - **LG VC23GA Smart Cam:** Connected via USB → `/dev/video0` (privacy cover slid open).
-- **Audio Output:** Bluetooth speaker via PipeWire (`bluetoothctl`), USB speaker, USB-to-3.5mm audio adapter, **or** laptop speakers via the web UI (`http://10.31.86.43:5000/`) / `laptop_audio_server.py`.
+- **Audio Output:** Bluetooth speaker via PipeWire (`bluetoothctl`), USB speaker, USB-to-3.5mm audio adapter, **or** laptop speakers via the web UI (`http://10.210.84.43:5000/`) / `laptop_audio_server.py`.
 
 ---
 
@@ -253,7 +253,7 @@ All 12 WAV files (`22050 Hz`, 16-bit PCM mono, click-free fade-in/out) are synth
 Standard **2G GSM modules (`SIM800C` / `SIM900A`)** cannot reliably transmit high-resolution JPEG images directly over SMS/MMS (MMS gateways are largely disabled on modern Indian carriers, and embedded UART RAM buffers are constrained). FarmGuard AI solves this with a robust **dual-path alert architecture**:
 
 1. **Cellular SMS Path (ESP32 + SIM800C):** Works independently of Wi-Fi; transmits instant text alert containing the detected animal, confidence percentage, deterrence confirmation, and direct snapshot URL:
-   > `FarmGuard AI ALERT! COW (94%) detected at farm perimeter. Deterrent sound ON. Photo: http://10.31.86.43:5000/latest_alert.jpg`
+   > `FarmGuard AI ALERT! COW (94%) detected at farm perimeter. Deterrent sound ON. Photo: http://10.210.84.43:5000/latest_alert.jpg`
 2. **Image Push Path (Raspberry Pi 5 over Wi-Fi):**
    - Publishes the annotated JPEG snapshot to `http://<pi-ip>:5000/latest_alert.jpg` (embedded directly on the dashboard).
    - Optionally sends the **actual annotated JPEG photo + caption** straight to the farmer's phone via the **Telegram Bot API** (`notifier.py`, zero extra Python packages) when `telegram_bot_token` and `telegram_chat_id` are configured.
@@ -263,7 +263,7 @@ Standard **2G GSM modules (`SIM800C` / `SIM900A`)** cannot reliably transmit hig
 
 ## 8. Deployment Environment & Software Setup
 
-Verified live environment on **Raspberry Pi 5 (`harsh@10.31.86.43`)**:
+Verified live environment on **Raspberry Pi 5 (`harsh@10.210.84.43`)**:
 
 | Parameter | Measured Value |
 |---|---|
@@ -274,7 +274,7 @@ Verified live environment on **Raspberry Pi 5 (`harsh@10.31.86.43`)**:
 | Key Libraries | `torch 2.9.1+cpu`, `torchvision 0.24.1`, `ultralytics 8.4.247`, `cv2 4.10.0`, `numpy 2.2.4`, `pyyaml`, `pyserial`, `pygame 2.6.1` |
 | Audio Stack | PipeWire `1.4.2` + WirePlumber + Bluetooth service `active` |
 | Systemd Unit | `farmguard-web.service` (`enabled`, `active (running)`, `Restart=always`) |
-| Web Dashboard URL | `http://10.31.86.43:5000/` |
+| Web Dashboard URL | `http://10.210.84.43:5000/` |
 
 ---
 

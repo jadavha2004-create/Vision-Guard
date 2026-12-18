@@ -72,7 +72,7 @@ def parse_args() -> argparse.Namespace:
         "--audio-url",
         type=str,
         default=None,
-        help="Optional remote laptop speaker server URL, e.g. http://10.31.86.124:5005",
+        help="Optional remote laptop speaker server URL, e.g. http://10.210.84.124:5005",
     )
     parser.add_argument(
         "--debug",

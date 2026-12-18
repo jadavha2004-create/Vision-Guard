@@ -6,6 +6,7 @@ import logging
 import mimetypes
 import os
 import shutil
+import socket
 import time
 import urllib.request
 import uuid
@@ -15,6 +16,25 @@ from typing import Optional
 from .config import AlertsConfig
 
 logger = logging.getLogger(__name__)
+
+
+def detect_local_ip() -> str:
+    """Detect the Pi's active LAN IP without sending any external packets."""
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+            sock.connect(("8.8.8.8", 80))
+            ip = sock.getsockname()[0]
+            if ip and not ip.startswith("127."):
+                return ip
+    except OSError:
+        pass
+    try:
+        ip = socket.gethostbyname(socket.gethostname())
+        if ip and not ip.startswith("127."):
+            return ip
+    except OSError:
+        pass
+    return ""
 
 
 class AlertNotifier:
@@ -43,7 +63,10 @@ class AlertNotifier:
 
     def image_url(self) -> str:
         base = self.config.public_base_url.strip().rstrip("/")
-        return f"{base}/latest_alert.jpg" if base else ""
+        if not base or base.lower() == "auto":
+            ip = detect_local_ip()
+            return f"http://{ip}:5000/latest_alert.jpg" if ip else ""
+        return f"{base}/latest_alert.jpg"
 
     def publish_latest_image(self, snapshot_path: Optional[Path]) -> None:
         if not snapshot_path or not snapshot_path.exists():

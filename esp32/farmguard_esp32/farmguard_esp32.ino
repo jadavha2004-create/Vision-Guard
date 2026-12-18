@@ -308,7 +308,7 @@ void sendStatus() {
 
 void parseAlertCommand(char* args) {
     // Expected: <ANIMAL>:<CONF>[:<IMAGE_URL>]
-    // Example:  COW:94:http://10.31.86.43:5000/latest_alert.jpg
+    // Example:  COW:94:http://10.210.84.43:5000/latest_alert.jpg
     char* animal = strtok(args, ":");
     char* conf   = strtok(nullptr, ":");
     char* url    = strtok(nullptr, ""); // Rest of string preserves "http://..." colon!
