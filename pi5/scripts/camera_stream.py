@@ -72,11 +72,15 @@ HTML_PAGE = """<!doctype html>
       <button type="button" onclick="testAnimal('giraffe')">Giraffe</button>
       <button type="button" onclick="testAnimal('elephant')">Elephant</button>
       <button type="button" onclick="testAnimal('zebra')">Zebra</button>
-      <button type="button" onclick="testAnimal('dog')">Dog</button>
       <button type="button" onclick="testAnimal('sheep')">Sheep</button>
       <button type="button" onclick="testAnimal('horse')">Horse</button>
       <button type="button" onclick="testAnimal('bird')">Bird</button>
       <button type="button" onclick="testAnimal('bear')">Bear</button>
+      <button type="button" onclick="testAnimal('wild_boar')">Wild Boar*</button>
+      <button type="button" onclick="testAnimal('monkey')">Monkey*</button>
+      <button type="button" onclick="testAnimal('nilgai')">Nilgai*</button>
+      <button type="button" onclick="testAnimal('deer')">Deer*</button>
+      <button type="button" onclick="testAnimal('goat')">Goat*</button>
     </div>
   </div>
   <audio id="player" loop preload="none"></audio>
@@ -84,16 +88,23 @@ HTML_PAGE = """<!doctype html>
     const SOUND_DESC = {
       person: 'Caution! Restricted farm area voice warning',
       cow: 'Tiger Growling',
+      buffalo: 'Tiger Growling',
+      nilgai: 'Tiger Growling',
       giraffe: 'Lion / Tiger Roaring',
+      wild_boar: 'Tiger Roaring',
       elephant: 'Bee Buzzing',
       zebra: 'Cheetah / Big-Cat Growling',
+      monkey: 'Hyena Laughing',
+      rabbit: 'Hyena Laughing',
+      rat: 'Hyena Laughing',
       dog: 'Hyena Laughing',
       sheep: 'Wolf Howling',
       goat: 'Wolf Howling',
+      deer: 'Wolf Howling',
       horse: 'Bear Growling',
+      porcupine: 'Bear Growling',
       bear: 'Tiger Roaring',
       bird: 'Eagle / Hawk Screeching',
-      wild_boar: 'Deep predator growl',
       default: 'Two-tone farm security alarm'
     };
     let yoloOn = false;

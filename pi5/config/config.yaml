@@ -41,26 +41,32 @@ detector:
   max_frames_per_burst: 5
   # Seconds between YOLO checks while actively in DETERRING mode.
   recheck_interval_s: 2.0
-  # Target classes that trigger repellent audio + 12V LED fence lights.
-  # Out-of-the-box COCO animal classes: cow, sheep, horse, dog, cat, bear, elephant, bird.
-  # Note: Standard COCO has no "goat" or "wild_boar" class — see docs/CUSTOM_YOLO_TRAINING.md.
+  # Target classes: ONLY crop-harmful / farm-intruding animals + human trespasser caution.
+  # Out-of-the-box COCO crop raiders (yolov8n.pt): person, cow, sheep, horse, bear, elephant, zebra, giraffe, bird.
+  # Excluded intentionally: dog (guard animal) & cat (rodent control) do not harm crops.
   target_classes:
     - "person"
     - "cow"
     - "sheep"
     - "horse"
-    - "dog"
     - "bear"
     - "elephant"
     - "zebra"
     - "giraffe"
     - "bird"
-    # Uncomment after loading a custom farm-animal YOLO model:
+    # Optional (not harmful to crops by default):
+    # - "dog"
+    # Additional crop-harmful animals (pre-mapped to uploaded predator sounds below;
+    # uncomment after loading a custom-trained YOLO model — see docs/CUSTOM_YOLO_TRAINING.md):
     # - "goat"
     # - "wild_boar"
     # - "nilgai"
     # - "monkey"
+    # - "deer"
     # - "buffalo"
+    # - "rabbit"
+    # - "rat"
+    # - "porcupine"
 
 audio:
   enabled: true
@@ -75,13 +81,20 @@ audio:
     sheep: "sheep_deterrent.mp3"
     goat: "goat_deterrent.mp3"
     horse: "horse_deterrent.mp3"
-    dog: "dog_deterrent.mp3"
     bear: "bear_deterrent.mp3"
     elephant: "elephant_deterrent.wav"
     zebra: "zebra_deterrent.mp3"
     giraffe: "giraffe_deterrent.mp3"
     bird: "bird_deterrent.wav"
-    wild_boar: "wild_boar_deterrent.wav"
+    wild_boar: "wild_boar_deterrent.mp3"
+    nilgai: "nilgai_deterrent.mp3"
+    buffalo: "buffalo_deterrent.mp3"
+    monkey: "monkey_deterrent.mp3"
+    deer: "deer_deterrent.mp3"
+    rabbit: "rabbit_deterrent.mp3"
+    rat: "rat_deterrent.mp3"
+    porcupine: "porcupine_deterrent.mp3"
+    dog: "dog_deterrent.mp3"
     default: "generic_alarm.wav"
 
 system:

@@ -46,7 +46,6 @@ class DetectorConfig:
             "cow",
             "sheep",
             "horse",
-            "dog",
             "bear",
             "elephant",
             "zebra",
