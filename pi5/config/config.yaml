@@ -45,6 +45,7 @@ detector:
   # Out-of-the-box COCO animal classes: cow, sheep, horse, dog, cat, bear, elephant, bird.
   # Note: Standard COCO has no "goat" or "wild_boar" class — see docs/CUSTOM_YOLO_TRAINING.md.
   target_classes:
+    - "person"
     - "cow"
     - "sheep"
     - "horse"
@@ -67,17 +68,18 @@ audio:
   volume: 1.0
   # Loop the deterrent sound while in DETERRING mode until timeout resets.
   loop: true
-  # Mapping: lowercase YOLO class name -> WAV filename inside sounds_dir.
+  # Mapping: lowercase YOLO class name -> audio filename inside sounds_dir (.wav or .mp3).
   class_sounds:
-    cow: "cow_deterrent.wav"
-    sheep: "sheep_deterrent.wav"
-    goat: "goat_deterrent.wav"
-    horse: "horse_deterrent.wav"
-    dog: "dog_deterrent.wav"
-    bear: "bear_deterrent.wav"
+    person: "person_deterrent.wav"
+    cow: "cow_deterrent.mp3"
+    sheep: "sheep_deterrent.mp3"
+    goat: "goat_deterrent.mp3"
+    horse: "horse_deterrent.mp3"
+    dog: "dog_deterrent.mp3"
+    bear: "bear_deterrent.mp3"
     elephant: "elephant_deterrent.wav"
-    zebra: "zebra_deterrent.wav"
-    giraffe: "giraffe_deterrent.wav"
+    zebra: "zebra_deterrent.mp3"
+    giraffe: "giraffe_deterrent.mp3"
     bird: "bird_deterrent.wav"
     wild_boar: "wild_boar_deterrent.wav"
     default: "generic_alarm.wav"

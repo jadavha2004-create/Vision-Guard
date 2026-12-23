@@ -66,7 +66,8 @@ HTML_PAGE = """<!doctype html>
     </div>
     <div class="audio-bar" id="audioStatus">Audio: muted — click "Laptop Audio: OFF" to enable automatic animal-specific deterrent sounds.</div>
     <div class="sound-panel">
-      <span>Preview animal sound:</span>
+      <span>Preview sound:</span>
+      <button type="button" onclick="testAnimal('person')">Human (Restricted)</button>
       <button type="button" onclick="testAnimal('cow')">Cow</button>
       <button type="button" onclick="testAnimal('giraffe')">Giraffe</button>
       <button type="button" onclick="testAnimal('elephant')">Elephant</button>
@@ -81,16 +82,17 @@ HTML_PAGE = """<!doctype html>
   <audio id="player" loop preload="none"></audio>
   <script>
     const SOUND_DESC = {
-      cow: 'Low predator growl / roar',
-      giraffe: 'Sharp whistle sweep + lion roar pulse',
-      elephant: 'Honeybee swarm buzz',
-      zebra: 'Rapid ambush siren crack bursts',
-      dog: 'High-frequency deterrent sweep',
-      sheep: 'Predator bark siren',
-      goat: 'Sharp predator bark siren',
-      horse: 'Loud pulsing airhorn',
-      bear: 'Deep dual-tone horn blast',
-      bird: 'Descending hawk screech',
+      person: 'Caution! Restricted farm area voice warning',
+      cow: 'Tiger Growling',
+      giraffe: 'Lion / Tiger Roaring',
+      elephant: 'Bee Buzzing',
+      zebra: 'Cheetah / Big-Cat Growling',
+      dog: 'Hyena Laughing',
+      sheep: 'Wolf Howling',
+      goat: 'Wolf Howling',
+      horse: 'Bear Growling',
+      bear: 'Tiger Roaring',
+      bird: 'Eagle / Hawk Screeching',
       wild_boar: 'Deep predator growl',
       default: 'Two-tone farm security alarm'
     };
@@ -320,13 +322,16 @@ def make_handler(state: StreamState):
 
                 raw_name = urllib.parse.unquote(path[len("/sounds/") :])
                 safe_name = Path(raw_name).name
-                wav_path = state.sounds_dir / safe_name
-                if not wav_path.exists() or wav_path.suffix.lower() != ".wav":
+                sound_path = state.sounds_dir / safe_name
+                ext = sound_path.suffix.lower()
+                if not sound_path.exists() or ext not in (".wav", ".mp3"):
                     self.send_error(404, "Sound file not found")
                     return
-                data = wav_path.read_bytes()
+                mime = "audio/mpeg" if ext == ".mp3" else "audio/wav"
+                data = sound_path.read_bytes()
                 self.send_response(200)
-                self.send_header("Content-Type", "audio/wav")
+                self.send_header("Content-Type", mime)
+                self.send_header("Cache-Control", "no-store")
                 self.send_header("Content-Length", str(len(data)))
                 self.send_header("Accept-Ranges", "bytes")
                 self.end_headers()

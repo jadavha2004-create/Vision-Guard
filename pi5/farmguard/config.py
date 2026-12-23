@@ -42,6 +42,7 @@ class DetectorConfig:
     recheck_interval_s: float = 2.0
     target_classes: List[str] = field(
         default_factory=lambda: [
+            "person",
             "cow",
             "sheep",
             "horse",
